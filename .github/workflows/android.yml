@@ -30,18 +30,18 @@ jobs:
 
       - name: Revisar archivos
         run: |
-          find . -maxdepth 4 -type f | sort | head -200
-          echo "Verificando configuracion de Gradle"
           test -f settings.gradle
           test -f build.gradle
-          test -f app/build.gradle
+          test -f App/Build.gradle
+          test -f App/src/Main/AndroidManifest.xml
+          test -f App/src/Main/Java/Com/Cafeteria/Pos/MainActivity.java
 
       - name: Compilar APK
-        run: gradle assembleDebug --refresh-dependencies --stacktrace --info
+        run: gradle assembleDebug --refresh-dependencies --stacktrace
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: CafeteriaPOS-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: App/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
