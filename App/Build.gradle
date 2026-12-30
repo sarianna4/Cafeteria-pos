@@ -1,4 +1,5 @@
 
+
 plugins {
     id 'com.android.application'
 }
@@ -13,5 +14,12 @@ android {
         targetSdk 28
         versionCode 1
         versionName '1.0'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/Main/AndroidManifest.xml'
+            java.srcDirs = ['src/Main/Java']
+        }
     }
 }
