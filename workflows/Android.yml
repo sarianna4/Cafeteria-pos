@@ -4,7 +4,7 @@ name: Construir APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@v4
@@ -20,18 +21,27 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Instalar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: "8.9"
+
+      - name: Revisar archivos
+        run: |
+          test -f settings.gradle
+          test -f build.gradle
+          test -f App/Build.gradle
+          test -f App/src/Main/AndroidManifest.xml
+          test -f App/src/Main/Java/Com/Cafeteria/Pos/MainActivity.java
 
       - name: Compilar APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --refresh-dependencies --stacktrace
 
-      - name: Publicar APK
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: CafeteriaPOS-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: App/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
